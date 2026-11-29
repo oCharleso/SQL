@@ -11,3 +11,21 @@ ROUND (100.0 * SUM (students_clean.depression_flag) / COUNT(students_clean.stude
 FROM BIT_DB.students_clean
 GROUP BY students_clean.home_division
 ORDER BY DepressionPercentage DESC;
+
+
+-- Use CASE to bucket CGPA into bands (below 3.0, 3.0–3.49, 3.5–3.79, 3.8 and above). For each band, show the student count, average cost without study, and depression rate. Does the rate change as CGPA rises?
+-- The answer is yes, depression rate drops as CGPA rise. 
+
+SELECT
+COUNT (students_clean.student_id) AS numberOfStudent,
+ROUND (AVG (students_clean.cost_without_study), 0) AS averageCostWithoutStudy,
+ROUND (100.0 * SUM (students_clean.depression_flag) / COUNT (students_clean.student_id), 1) AS DepressionPercentage,
+CASE 
+WHEN students_clean.cgpa < 3 THEN 'THIRD CLASS'
+WHEN students_clean.cgpa < 3.5 THEN 'SECOND CLASS LOWER'
+WHEN students_clean.cgpa < 3.8 THEN 'SECOND CLASS UPPER'
+ELSE 'FIRST CLASS'
+END AS Band
+FROM BIT_db.students_clean
+GROUP BY Band
+ORDER BY MIN(students_clean.cgpa);
