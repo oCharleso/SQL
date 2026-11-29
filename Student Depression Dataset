@@ -1,1 +1,13 @@
+#In this SQL, I'm querying a table with multiple columns in it to analyse student data and depression information. 
 
+
+-- For each Home_division, return the number of students, the number with depression, and the depression rate as a percentage rounded to 1 decimal. Sort by rate, highest first.
+
+SELECT
+students_clean.home_division,
+COUNT(students_clean.student_id) AS NumberOfStudents,
+SUM (students_clean.depression_flag) AS NumberOfStudentsWithDepression,
+ROUND (100.0 * SUM (students_clean.depression_flag) / COUNT(students_clean.student_id), 1) AS DepressionPercentage
+FROM BIT_DB.students_clean
+GROUP BY students_clean.home_division
+ORDER BY DepressionPercentage DESC;
